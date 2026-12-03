@@ -24,7 +24,7 @@ const unquote = (value = "") => {
   return v.startsWith('"') ? (JSON.parse(v) as string) : v;
 };
 
-const TOPIC_RULES_FROM = "2026-12-05";
+const TOPIC_RULES_FROM = "2026-12-04";
 const ALLOWED_CATEGORIES = [
   "ai",
   "security",
@@ -65,7 +65,7 @@ for (const file of readdirSync(BLOG_DIR).filter((f) => /\.mdx?$/.test(f))) {
     body,
   });
 
-  // From 2026-12-05 daily posts stay on the profile's topics and link to a service page.
+  // From 2026-12-04 daily posts stay on the profile's topics and link to a service page.
   if (field("createdAt") >= TOPIC_RULES_FROM) {
     if (!ALLOWED_CATEGORIES.includes(field("category"))) {
       problems.push(

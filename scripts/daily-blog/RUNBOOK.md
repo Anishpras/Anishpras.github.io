@@ -66,7 +66,7 @@ Sources: 2–6, all actually opened, from at least 2 different sites, most autho
 
 Use Node 24: `export PATH=~/.nvm/versions/node/v24.19.0/bin:$PATH`.
 
-1. `node scripts/validate-posts.ts` must pass. It checks word count, sources, required sections and banned phrases; for posts from 2026-12-05 on, it also checks the category and the `/hire/...` link.
+1. `node scripts/validate-posts.ts` must pass. It checks word count, sources, required sections and banned phrases; for posts from 2026-12-04 on, it also checks the category and the `/hire/...` link.
 2. Read the post if it names private individuals or allegations: every claim must be attributed, with denials included.
 3. `pnpm build` must succeed.
 4. Commit `Daily analysis: <YYYY-MM-DD> (<n>/5)` with a one-line summary (`- <category>: <story>`), push to `main`, and confirm the Vercel deploy succeeds and the new URL returns 200.
