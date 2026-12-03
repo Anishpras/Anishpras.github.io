@@ -24,6 +24,15 @@ const unquote = (value = "") => {
   return v.startsWith('"') ? (JSON.parse(v) as string) : v;
 };
 
+const TOPIC_RULES_FROM = "2026-12-05";
+const ALLOWED_CATEGORIES = [
+  "ai",
+  "security",
+  "developer-tools",
+  "startups",
+  "hardware",
+];
+
 let failures = 0;
 const titles = new Map<string, string>();
 
@@ -55,6 +64,18 @@ for (const file of readdirSync(BLOG_DIR).filter((f) => /\.mdx?$/.test(f))) {
     sources,
     body,
   });
+
+  // From 2026-12-05 daily posts stay on the profile's topics and link to a service page.
+  if (field("createdAt") >= TOPIC_RULES_FROM) {
+    if (!ALLOWED_CATEGORIES.includes(field("category"))) {
+      problems.push(
+        `category "${field("category")}" not in ${ALLOWED_CATEGORIES.join(", ")}`
+      );
+    }
+    if (!/\]\(\/hire\/[a-z0-9-]+\)/.test(body)) {
+      problems.push("no link to a /hire/<service> page");
+    }
+  }
   if (problems.length) {
     console.error(`✗ ${file}: ${problems.join("; ")}`);
     failures++;

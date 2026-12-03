@@ -11,7 +11,7 @@ export const USER = {
     "TypeScript • React • Next.js • Node.js • Python",
     "AI Platforms • Voice Systems • Privacy Engineering",
   ],
-  address: "Chicago, IL / Remote",
+  address: "Remote · US, EU, UK, CA, AU clients",
   phoneNumber: "KzkxNzk3MDYxNTIxMQ==", // E.164 format, base64 encoded
   email: "YW5pc2hwcmFzaHVuMTE4QGdtYWlsLmNvbQ==", // base64 encoded
   website: "https://anishprashun.me",

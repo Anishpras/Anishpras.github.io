@@ -50,6 +50,12 @@
   }
 }
 
+/* Skip layout and paint for off-screen list items until they scroll near. */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
 @utility link {
   @apply font-medium underline underline-offset-4;
 }

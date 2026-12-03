@@ -18,6 +18,7 @@ import { Tag } from "@/components/ui/tag";
 import { SimpleTooltip } from "@/components/ui/tooltip";
 import { Prose } from "@/components/ui/typography";
 import { UTM_PARAMS } from "@/config/site";
+import { cn } from "@/lib/utils";
 import { addQueryParams } from "@/utils/url";
 
 import type { Project } from "../../types/projects";
@@ -34,7 +35,7 @@ export function ProjectItem({
 
   return (
     <Collapsible defaultOpen={project.isExpanded} asChild>
-      <div className={className}>
+      <div className={cn("cv-auto", className)}>
         <div className="flex items-center">
           {project.logo ? (
             <Image

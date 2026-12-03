@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 
 import { SITE_INFO } from "@/config/site";
-import { HIRE, SERVICES } from "@/data/hire";
+import { HIRE, type Service, servicePath, SERVICES } from "@/data/hire";
 import { USER } from "@/data/user";
 import { AWARDS } from "@/features/profile/data/awards";
 import { CERTIFICATIONS } from "@/features/profile/data/certifications";
@@ -163,11 +163,43 @@ ${HIRE.availability}. ${HIRE.location}; open to clients in ${HIRE.regions.join("
 
 ## Services
 
-${SERVICES.map((service) => `### ${service.title}\n\n${service.summary}\n\n${service.proof.map((item) => `- ${item}`).join("\n")}`).join("\n\n")}
+${SERVICES.map((service) => `### [${service.title}](${SITE_INFO.url}${servicePath(service)})\n\n${service.summary}\n\n${service.proof.map((item) => `- ${item}`).join("\n")}`).join("\n\n")}
 
 ## Engagement types
 
 ${HIRE.engagementTypes.map((item) => `- ${item}`).join("\n")}
+`;
+
+export const serviceMd = (service: Service) => `# ${service.heading}
+
+${service.intro}
+
+${HIRE.location}; open to clients in ${HIRE.regions.join(", ")}.
+
+- Email: ${HIRE.email}${HIRE.bookingUrl ? `\n- Book an intro call: ${HIRE.bookingUrl}` : ""}
+- All services: ${SITE_INFO.url}${HIRE.path}
+
+## What I deliver
+
+${service.deliverables.map((item) => `- ${item}`).join("\n")}
+
+## Case study: ${service.caseStudy.client}
+
+**Challenge:** ${service.caseStudy.challenge}
+
+**What I did:**
+
+${service.caseStudy.approach.map((item) => `- ${item}`).join("\n")}
+
+**Result:**
+
+${service.caseStudy.result.map((item) => `- ${item}`).join("\n")}
+
+## More proof
+
+${service.proof.map((item) => `- ${item}`).join("\n")}
+
+Skills: ${service.skills.join(", ")}
 `;
 
 export const llmsTxt = (posts: Post[]) => `# Anish Prashun
@@ -176,7 +208,8 @@ export const llmsTxt = (posts: Post[]) => `# Anish Prashun
 
 ## Hire me
 
-- [Services and contact](${SITE_INFO.url}${HIRE.path}.md): ${SERVICES.map((service) => service.title).join("; ")}.
+- [Services and contact](${SITE_INFO.url}${HIRE.path}.md): all services, engagement types and how to reach me.
+${SERVICES.map((service) => `- [${service.heading}](${SITE_INFO.url}${servicePath(service)}.md): ${service.metaDescription}`).join("\n")}
 - Email: ${HIRE.email}
 
 ## About

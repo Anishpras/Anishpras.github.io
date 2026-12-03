@@ -1,0 +1,228 @@
+---
+import type { GetStaticPaths } from "astro";
+
+import { getAllPosts } from "@/data/blog";
+import { HIRE, servicePath, SERVICES } from "@/data/hire";
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import {
+  absoluteUrl,
+  getBreadcrumbJsonLd,
+  getServiceJsonLd,
+  PERSON_ID,
+  WEBSITE_ID,
+} from "@/lib/structured-data";
+
+export const getStaticPaths = (() =>
+  SERVICES.map((service) => ({
+    params: { service: service.id },
+    props: { service },
+  }))) satisfies GetStaticPaths;
+
+const { service } = Astro.props;
+const path = servicePath(service);
+
+// Three newest indexable posts whose title, description or tags mention the service.
+const related = (await getAllPosts())
+  .filter((post) => !post.metadata.noindex)
+  .filter((post) => {
+    const haystack = [
+      post.metadata.title,
+      post.metadata.description,
+      ...(post.metadata.tags ?? []),
+    ]
+      .join(" ")
+      .toLowerCase();
+    return service.relatedKeywords.some((word) => haystack.includes(word));
+  })
+  .slice(0, 3);
+
+const otherServices = SERVICES.filter((item) => item.id !== service.id);
+
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": absoluteUrl(path),
+  url: absoluteUrl(path),
+  name: service.heading,
+  description: service.metaDescription,
+  inLanguage: "en",
+  isPartOf: { "@id": WEBSITE_ID },
+  about: { "@id": PERSON_ID },
+  mainEntity: { "@id": `${absoluteUrl(path)}#service` },
+};
+
+const mailto = `mailto:${HIRE.email}?subject=${encodeURIComponent(`${service.title} enquiry`)}`;
+---
+
+<DocsLayout
+  fullTitle={service.seoTitle}
+  description={service.metaDescription}
+  canonical={path}
+  ogTitle={service.seoTitle}
+  markdownPath={`${path}.md`}
+  jsonLd={[
+    pageJsonLd,
+    getServiceJsonLd(service),
+    getBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Hire", path: HIRE.path },
+      { name: service.title, path },
+    ]),
+  ]}
+>
+  <nav
+    class="screen-line-after px-4 py-2 font-mono text-xs text-muted-foreground"
+    aria-label="Breadcrumb"
+  >
+    <a class="hover:underline" href="/">
+      Home
+    </a>
+    {" / "}
+    <a class="hover:underline" href={HIRE.path}>
+      Hire
+    </a>
+    {" / "}
+    <span>{service.title}</span>
+  </nav>
+
+  <div class="screen-line-after px-4">
+    <h1 class="text-3xl font-semibold">{service.heading}</h1>
+  </div>
+
+  <div class="screen-line-after space-y-4 p-4">
+    <p class="text-balance">{service.intro}</p>
+    <p class="font-mono text-sm text-muted-foreground">
+      {HIRE.location} · Open to clients in {HIRE.regions.join(", ")}
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <a
+        href={mailto}
+        data-track="hire_email_click"
+        data-placement={`service_${service.id}`}
+        class="inline-flex items-center rounded-lg bg-foreground px-4 py-2 font-mono text-sm font-medium text-background hover:opacity-90"
+      >
+        Email {HIRE.email}
+      </a>
+      {HIRE.bookingUrl && (
+        <a
+          href={HIRE.bookingUrl}
+          target="_blank"
+          rel="noopener"
+          data-track="hire_booking_click"
+          data-placement={`service_${service.id}`}
+          class="inline-flex items-center rounded-lg border border-edge px-4 py-2 font-mono text-sm font-medium hover:bg-muted"
+        >
+          Book a 15-minute intro call
+        </a>
+      )}
+    </div>
+  </div>
+
+  <div class="screen-line-after space-y-3 p-4">
+    <h2 class="text-2xl font-semibold">What I deliver</h2>
+    <ul class="list-disc space-y-1 pl-5">
+      {service.deliverables.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="screen-line-after space-y-3 p-4">
+    <h2 class="text-2xl font-semibold">Case study</h2>
+    <p class="font-mono text-sm text-muted-foreground">
+      {service.caseStudy.client}
+    </p>
+    <h3 class="text-lg font-semibold">The challenge</h3>
+    <p class="text-balance">{service.caseStudy.challenge}</p>
+    <h3 class="text-lg font-semibold">What I did</h3>
+    <ul class="list-disc space-y-1 pl-5">
+      {service.caseStudy.approach.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <h3 class="text-lg font-semibold">Result</h3>
+    <ul class="list-disc space-y-1 pl-5">
+      {service.caseStudy.result.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="screen-line-after space-y-3 p-4">
+    <h2 class="text-2xl font-semibold">More proof</h2>
+    <ul class="list-disc space-y-1 pl-5">
+      {service.proof.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <p class="font-mono text-xs text-muted-foreground">
+      {service.skills.join(" · ")}
+    </p>
+  </div>
+
+  <div class="screen-line-after space-y-3 p-4">
+    <h2 class="text-2xl font-semibold">How we can work together</h2>
+    <ul class="list-disc space-y-1 pl-5">
+      {HIRE.engagementTypes.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <p class="text-balance">
+      Email{" "}
+      <a class="link font-mono" href={mailto} data-track="hire_email_click">
+        {HIRE.email}
+      </a>{" "}
+      with what you're building, your timeline and budget range
+      {HIRE.bookingUrl && (
+        <>
+          , or{" "}
+          <a
+            class="link"
+            href={HIRE.bookingUrl}
+            target="_blank"
+            rel="noopener"
+            data-track="hire_booking_click"
+          >
+            book a 15-minute intro call
+          </a>
+        </>
+      )}
+      .
+    </p>
+  </div>
+
+  {related.length > 0 && (
+    <div class="screen-line-after space-y-3 p-4">
+      <h2 class="text-2xl font-semibold">Related writing</h2>
+      <ul class="list-disc space-y-1 pl-5">
+        {related.map((post) => (
+          <li>
+            <a class="link" href={`/blog/${post.slug}`}>
+              {post.metadata.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <div class="screen-line-after space-y-3 p-4">
+    <h2 class="text-2xl font-semibold">Other services</h2>
+    <ul class="list-disc space-y-1 pl-5">
+      {otherServices.map((item) => (
+        <li>
+          <a class="link" href={servicePath(item)}>
+            {item.title}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a class="link" href={HIRE.path}>
+          All services
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="h-4"></div>
+</DocsLayout>

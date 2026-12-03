@@ -1,7 +1,7 @@
 import type { Person, WebSite } from "schema-dts";
 
 import { SITE_INFO } from "@/config/site";
-import { HIRE, SERVICES } from "@/data/hire";
+import { HIRE, type Service, servicePath, SERVICES } from "@/data/hire";
 import { USER } from "@/data/user";
 import { SOCIAL_LINKS } from "@/features/profile/data/social-links";
 
@@ -98,8 +98,9 @@ export function getProfessionalServiceJsonLd() {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          "@id": `${absoluteUrl(HIRE.path)}#${service.id}`,
+          "@id": `${absoluteUrl(servicePath(service))}#service`,
           name: service.title,
+          url: absoluteUrl(servicePath(service)),
           description: service.summary,
           provider: { "@id": PERSON_ID },
         },
@@ -139,5 +140,21 @@ export function getBreadcrumbJsonLd(items: { name: string; path: string }[]) {
       name: item.name,
       item: absoluteUrl(item.path),
     })),
+  };
+}
+
+/** A single freelance service page under /hire. */
+export function getServiceJsonLd(service: Service) {
+  const url = absoluteUrl(servicePath(service));
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.title,
+    serviceType: service.heading,
+    url,
+    description: service.intro,
+    provider: { "@id": PERSON_ID },
+    areaServed: HIRE.regions.map((name) => ({ "@type": "Place", name })),
   };
 }

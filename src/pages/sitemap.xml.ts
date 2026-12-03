@@ -1,4 +1,5 @@
 import { getAllPosts } from "@/data/blog";
+import { servicePath, SERVICES } from "@/data/hire";
 import { RESEARCH } from "@/features/profile/data/research";
 import { getActiveCategories, pageCount } from "@/lib/blog-pages";
 import { getOgImageUrl } from "@/lib/post-utils";
@@ -22,7 +23,11 @@ export async function GET() {
       lastmod: latest([...postDates, ...researchDates]),
       image: "/anish-og-image.png",
     },
-    { path: "/hire", lastmod: "2026-12-04" },
+    { path: "/hire", lastmod: "2026-12-05" },
+    ...SERVICES.map((service) => ({
+      path: servicePath(service),
+      lastmod: "2026-12-05",
+    })),
     { path: "/research", lastmod: latest(researchDates) },
     { path: "/blog", lastmod: latest(postDates) },
     ...Array.from({ length: pageCount(posts.length) - 1 }, (_, i) => ({
