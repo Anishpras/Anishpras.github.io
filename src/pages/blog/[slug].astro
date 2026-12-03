@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro";
 import { getEntry, render } from "astro:content";
 import dayjs from "dayjs";
 
+import HireCta from "@/components/hire-cta.astro";
 import { H2, H3 } from "@/components/mdx-components";
 import { PROSE_CLASS } from "@/components/ui/typography";
 import {
@@ -298,6 +299,13 @@ const mdxComponents = { h2: H2, h3: H3 };
           . Opinions are my own.
         </p>
       </div>
+    </section>
+
+    <section
+      class="not-prose rounded-xl border border-edge"
+      aria-label="Work with me"
+    >
+      <HireCta placement="blog_post" />
     </section>
 
     {tags.length > 0 && (

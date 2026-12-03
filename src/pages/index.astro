@@ -1,4 +1,5 @@
 ---
+import HireCta from "@/components/hire-cta.astro";
 import Separator from "@/components/separator-band.astro";
 import { getAllPosts } from "@/data/blog";
 import { USER } from "@/data/user";
@@ -55,6 +56,9 @@ const pageJsonLd = {
     <Separator />
 
     <Overview client:idle />
+    <Separator />
+
+    <HireCta placement="home" />
     <Separator />
 
     <SocialLinks />

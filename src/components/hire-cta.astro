@@ -1,0 +1,35 @@
+---
+import { HIRE } from "@/data/hire";
+
+export interface Props {
+  /** Analytics label for where the CTA was clicked. */
+  placement: string;
+  class?: string;
+}
+
+const { placement, class: className = "" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "flex flex-wrap items-center justify-between gap-3 p-4",
+    className,
+  ]}
+>
+  <p class="m-0 text-balance">
+    <span class="font-semibold">
+      Available for freelance and contract work.
+    </span>
+    <span class="text-muted-foreground">
+      AI agents, full-stack apps, MCP servers, AI security and fractional CTO.
+    </span>
+  </p>
+  <a
+    href={HIRE.path}
+    data-track="hire_cta_click"
+    data-placement={placement}
+    class="not-prose inline-flex shrink-0 items-center rounded-lg bg-foreground px-4 py-2 font-mono text-sm font-medium text-background no-underline hover:opacity-90"
+  >
+    Hire me →
+  </a>
+</div>

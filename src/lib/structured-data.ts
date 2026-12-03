@@ -1,11 +1,13 @@
 import type { Person, WebSite } from "schema-dts";
 
 import { SITE_INFO } from "@/config/site";
+import { HIRE, SERVICES } from "@/data/hire";
 import { USER } from "@/data/user";
 import { SOCIAL_LINKS } from "@/features/profile/data/social-links";
 
 export const PERSON_ID = `${SITE_INFO.url}/#person`;
 export const WEBSITE_ID = `${SITE_INFO.url}/#website`;
+export const SERVICE_ID = `${SITE_INFO.url}${HIRE.path}#service`;
 export const ORCID_URL = `https://orcid.org/${USER.orcid}`;
 
 /** Turn a site-relative path into an absolute URL on the canonical host. */
@@ -38,6 +40,71 @@ export function getPersonJsonLd(): Person {
       url: ORCID_URL,
     },
     sameAs: [...SOCIAL_LINKS.map((item) => item.href), ORCID_URL],
+    worksFor: USER.jobs.map((job) => ({
+      "@type": "Organization",
+      name: job.company,
+      url: job.website,
+    })),
+    knowsAbout: [
+      "Full-stack web development",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Python",
+      "AI agents",
+      "Voice AI",
+      "Model Context Protocol",
+      "OpenAPI",
+      "AI security",
+      "Privacy engineering",
+      "Client-side encryption",
+    ],
+    hasOccupation: {
+      "@type": "Occupation",
+      name: "Freelance full-stack and AI engineer",
+      occupationLocation: HIRE.regions.map((name) => ({
+        "@type": "AdministrativeArea",
+        name,
+      })),
+    },
+    email: `mailto:${HIRE.email}`,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "freelance and contract enquiries",
+      email: HIRE.email,
+      url: absoluteUrl(HIRE.path),
+      availableLanguage: "English",
+    },
+  };
+}
+
+/** The freelance offer on /hire. Entity markup only: no rich result for remote services. */
+export function getProfessionalServiceJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": SERVICE_ID,
+    name: `${USER.displayName}, freelance full-stack and AI engineer`,
+    url: absoluteUrl(HIRE.path),
+    image: absoluteUrl(USER.avatar),
+    email: HIRE.email,
+    founder: { "@id": PERSON_ID },
+    areaServed: HIRE.regions.map((name) => ({ "@type": "Place", name })),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Engineering services",
+      itemListElement: SERVICES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          "@id": `${absoluteUrl(HIRE.path)}#${service.id}`,
+          name: service.title,
+          description: service.summary,
+          provider: { "@id": PERSON_ID },
+        },
+      })),
+    },
   };
 }
 

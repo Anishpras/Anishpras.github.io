@@ -1,0 +1,168 @@
+---
+import { HIRE, SERVICES } from "@/data/hire";
+import { USER } from "@/data/user";
+import DocsLayout from "@/layouts/DocsLayout.astro";
+import {
+  absoluteUrl,
+  getBreadcrumbJsonLd,
+  getProfessionalServiceJsonLd,
+  PERSON_ID,
+  WEBSITE_ID,
+} from "@/lib/structured-data";
+
+const description =
+  "Hire Anish Prashun, a freelance full-stack and AI engineer: voice and chat agents, Next.js apps, MCP servers and SDKs, AI security and fractional CTO work.";
+
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": absoluteUrl(HIRE.path),
+  url: absoluteUrl(HIRE.path),
+  name: "Hire a freelance full-stack and AI engineer",
+  description,
+  inLanguage: "en",
+  isPartOf: { "@id": WEBSITE_ID },
+  about: { "@id": PERSON_ID },
+};
+
+const mailto = `mailto:${HIRE.email}?subject=${encodeURIComponent("Project enquiry")}`;
+---
+
+<DocsLayout
+  fullTitle="Hire a Freelance Full-Stack & AI Engineer – Anish Prashun"
+  description={description}
+  canonical={HIRE.path}
+  ogTitle="Hire Anish Prashun – Freelance Full-Stack & AI Engineer"
+  markdownPath="/hire.md"
+  jsonLd={[
+    pageJsonLd,
+    getProfessionalServiceJsonLd(),
+    getBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Hire", path: HIRE.path },
+    ]),
+  ]}
+>
+  <div class="screen-line-after px-4">
+    <h1 class="text-3xl font-semibold">
+      Hire a freelance full-stack and AI engineer
+    </h1>
+  </div>
+
+  <div class="screen-line-after space-y-4 p-4">
+    <p class="text-balance">
+      I'm {USER.displayName}, a software engineer and engineering lead with 7+
+      years of experience. I build production AI agents (voice, SMS, WhatsApp
+      and web chat), full-stack web apps in TypeScript, React and Next.js, MCP
+      servers and SDKs, and I review AI systems for security, cost and
+      reliability. I'm open to freelance, contract and fractional roles.
+    </p>
+    <p class="font-mono text-sm text-muted-foreground">
+      {HIRE.location} · Open to clients in {HIRE.regions.join(", ")}
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <a
+        href={mailto}
+        data-track="hire_email_click"
+        class="inline-flex items-center rounded-lg bg-foreground px-4 py-2 font-mono text-sm font-medium text-background hover:opacity-90"
+      >
+        Email {HIRE.email}
+      </a>
+      {HIRE.bookingUrl && (
+        <a
+          href={HIRE.bookingUrl}
+          target="_blank"
+          rel="noopener"
+          data-track="hire_booking_click"
+          class="inline-flex items-center rounded-lg border border-edge px-4 py-2 font-mono text-sm font-medium hover:bg-muted"
+        >
+          Book a 15-minute intro call
+        </a>
+      )}
+    </div>
+  </div>
+
+  <div class="screen-line-after px-4 pt-4">
+    <h2 class="text-2xl font-semibold">Services</h2>
+  </div>
+
+  {SERVICES.map((service) => (
+    <section
+      id={service.id}
+      class="screen-line-after space-y-3 border-b border-edge p-4 last:border-b-0"
+    >
+      <h3 class="text-lg font-semibold">{service.title}</h3>
+      <p class="text-balance text-muted-foreground">{service.summary}</p>
+      <ul class="list-disc space-y-1 pl-5 text-sm">
+        {service.proof.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <p class="font-mono text-xs text-muted-foreground">
+        {service.skills.join(" · ")}
+      </p>
+    </section>
+  ))}
+
+  <div class="screen-line-after space-y-3 p-4">
+    <h2 class="text-2xl font-semibold">How we can work together</h2>
+    <ul class="list-disc space-y-1 pl-5">
+      {HIRE.engagementTypes.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="screen-line-after space-y-3 p-4">
+    <h2 class="text-2xl font-semibold">Proof of work</h2>
+    <p class="text-balance">
+      See my{" "}
+      <a class="link" href="/#experience">
+        experience
+      </a>{" "}
+      and
+      <a class="link" href="/#projects">
+        projects
+      </a>
+      , the independent
+      <a class="link" href="/research">
+        research on AI agent reliability and security
+      </a>
+      , and my code on
+      <a class="link" href="https://github.com/anishpras" rel="noopener">
+        GitHub
+      </a>
+      .
+    </p>
+  </div>
+
+  <div class="screen-line-after space-y-3 p-4">
+    <h2 class="text-2xl font-semibold">Start a project</h2>
+    <p class="text-balance">
+      Email me with a few lines on what you're building, your timeline and your
+      budget range, and we'll find out quickly whether I'm the right fit.
+    </p>
+    <p>
+      <a class="link font-mono" href={mailto} data-track="hire_email_click">
+        {HIRE.email}
+      </a>
+    </p>
+    {HIRE.bookingUrl && (
+      <p>
+        Prefer to talk first?{" "}
+        <a
+          class="link"
+          href={HIRE.bookingUrl}
+          target="_blank"
+          rel="noopener"
+          data-track="hire_booking_click"
+        >
+          Book a 15-minute intro call
+        </a>
+        .
+      </p>
+    )}
+  </div>
+
+  <div class="h-4"></div>
+</DocsLayout>

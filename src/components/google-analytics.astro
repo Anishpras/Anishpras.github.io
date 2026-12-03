@@ -1,0 +1,107 @@
+---
+import { GA4_MEASUREMENT_ID } from "@/config/site";
+
+/**
+ * GA4 with Consent Mode v2. Visitors in European time zones (EU/UK/EEA/CH)
+ * start with analytics storage denied and see a small consent banner;
+ * everyone else is measured by default. Lead clicks (email, booking, hire
+ * CTA) are sent as GA4 events: mark them as key events in GA4.
+ */
+const id = GA4_MEASUREMENT_ID;
+---
+
+{id && (
+  <>
+    <script is:inline define:vars={{ id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        // gtag.js requires the arguments object itself, not a rest array.
+        // eslint-disable-next-line prefer-rest-params
+        dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      let eu = false;
+      try {
+        eu = Intl.DateTimeFormat()
+          .resolvedOptions()
+          .timeZone.startsWith("Europe/");
+      } catch {}
+      let choice = null;
+      try {
+        choice = localStorage.getItem("analytics-consent");
+      } catch {}
+      const granted = choice ? choice === "granted" : !eu;
+      gtag("consent", "default", {
+        analytics_storage: granted ? "granted" : "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+      });
+      gtag("js", new Date());
+      gtag("config", id);
+      window.__askConsent = eu && !choice;
+
+      // Lead events. Uses event delegation so React islands are covered too.
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest && event.target.closest("a");
+        if (!link) return;
+        const href = link.getAttribute("href") || "";
+        let name = link.dataset.track;
+        if (!name && href.startsWith("mailto:")) name = "email_click";
+        if (!name && href.includes("cal.com/")) name = "booking_click";
+        if (!name) return;
+        gtag("event", name, {
+          placement: link.dataset.placement || location.pathname,
+          link_url: href,
+        });
+      });
+    </script>
+    <script
+      is:inline
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
+    />
+    <div
+      id="consent-banner"
+      hidden
+      role="dialog"
+      aria-label="Analytics consent"
+      class="fixed inset-x-2 bottom-2 z-50 mx-auto flex max-w-xl flex-wrap items-center gap-3 rounded-xl border border-edge bg-background p-3 font-mono text-xs shadow-lg"
+    >
+      <p class="m-0 flex-1">
+        May I use Google Analytics cookies to see which pages are useful? No
+        ads, no selling data.
+      </p>
+      <button
+        type="button"
+        data-consent="denied"
+        class="rounded-lg border border-edge px-3 py-1.5"
+      >
+        Decline
+      </button>
+      <button
+        type="button"
+        data-consent="granted"
+        class="rounded-lg bg-foreground px-3 py-1.5 text-background"
+      >
+        Accept
+      </button>
+    </div>
+    <script is:inline>
+      (() => {
+        const banner = document.getElementById("consent-banner");
+        if (!banner || !window.__askConsent) return;
+        banner.hidden = false;
+        banner.addEventListener("click", (event) => {
+          const value = event.target.dataset && event.target.dataset.consent;
+          if (!value) return;
+          try {
+            localStorage.setItem("analytics-consent", value);
+          } catch {}
+          window.gtag("consent", "update", { analytics_storage: value });
+          banner.hidden = true;
+        });
+      })();
+    </script>
+  </>
+)}

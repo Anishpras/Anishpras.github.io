@@ -53,6 +53,6 @@ Let's build systems that are useful, measurable, and hard to break.
   ogImage: "/anish-og-image.png",
   namePronunciationUrl: "/anish-prashun.mp3",
   keywords:
-    "anish prashun, anishprashun, anishpras, software engineer, ai engineer, full stack developer, react, next.js, node.js, typescript, python, voice ai, openapi, mcp, privacy engineering, assistable ai, blockwill, august ai, xamtac consulting, attack capital",
+    "anish prashun, anishprashun, anishpras, freelance full stack developer, freelance ai engineer, hire ai engineer, voice ai agent developer, mcp server developer, fractional cto, ai security, software engineer, ai engineer, full stack developer, react, next.js, node.js, typescript, python, voice ai, openapi, mcp, privacy engineering, assistable ai, blockwill, august ai, xamtac consulting, attack capital",
   dateCreated: "2025-08-03", // YYYY-MM-DD
 };

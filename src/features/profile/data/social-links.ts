@@ -16,8 +16,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     icon: "/x.webp",
     title: "X",
-    description: "@Anishpras",
-    href: "https://x.com/Anishpras",
+    description: "@APrashun",
+    href: "https://x.com/APrashun",
   },
   {
     icon: "/youtube.webp",

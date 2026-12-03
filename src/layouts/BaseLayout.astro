@@ -9,11 +9,12 @@ import "@/styles/globals.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 
+import GoogleAnalytics from "@/components/google-analytics.astro";
 import { ScrollTop } from "@/components/scroll-top";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { collapsibleScript } from "@/components/ui/collapsible";
-import { META_THEME_COLORS, SITE_INFO } from "@/config/site";
+import { GSC_VERIFICATION, META_THEME_COLORS, SITE_INFO } from "@/config/site";
 import { USER } from "@/data/user";
 import { buildTitle } from "@/lib/seo";
 import {
@@ -105,6 +106,9 @@ const themeScript = `
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="author" content={USER.displayName} />
+    {GSC_VERIFICATION && (
+      <meta name="google-site-verification" content={GSC_VERIFICATION} />
+    )}
     <meta name="creator" content={USER.username} />
 
     <link
@@ -196,5 +200,6 @@ const themeScript = `
     <script is:inline set:html={collapsibleScript} />
     <Analytics />
     <SpeedInsights />
+    <GoogleAnalytics />
   </body>
 </html>

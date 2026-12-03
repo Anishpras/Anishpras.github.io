@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
 
 import { SITE_INFO } from "@/config/site";
+import { HIRE, SERVICES } from "@/data/hire";
 import { USER } from "@/data/user";
 import { AWARDS } from "@/features/profile/data/awards";
 import { CERTIFICATIONS } from "@/features/profile/data/certifications";
@@ -152,7 +153,33 @@ Last updated on ${dayjs(updatedAt).format("MMMM D, YYYY")}
 `;
 }
 
+export const hireMd =
+  () => `# Hire Anish Prashun: freelance full-stack and AI engineer
+
+${HIRE.availability}. ${HIRE.location}; open to clients in ${HIRE.regions.join(", ")}.
+
+- Email: ${HIRE.email}${HIRE.bookingUrl ? `\n- Book an intro call: ${HIRE.bookingUrl}` : ""}
+- Page: ${SITE_INFO.url}${HIRE.path}
+
+## Services
+
+${SERVICES.map((service) => `### ${service.title}\n\n${service.summary}\n\n${service.proof.map((item) => `- ${item}`).join("\n")}`).join("\n\n")}
+
+## Engagement types
+
+${HIRE.engagementTypes.map((item) => `- ${item}`).join("\n")}
+`;
+
 export const llmsTxt = (posts: Post[]) => `# Anish Prashun
+
+> Anish Prashun is a freelance full-stack and AI engineer (7+ years) available for freelance, contract and fractional CTO work, fully remote, for clients in ${HIRE.regions.join(", ")}. He builds production AI voice and chat agents, full-stack TypeScript/React/Next.js apps, MCP servers and SDKs, and does AI security, cost and reliability reviews. Contact: ${HIRE.email}. He also publishes independent research on AI agent reliability, security and privacy, and sourced tech analysis.
+
+## Hire me
+
+- [Services and contact](${SITE_INFO.url}${HIRE.path}.md): ${SERVICES.map((service) => service.title).join("; ")}.
+- Email: ${HIRE.email}
+
+## About
 
 > Portfolio, independent research and daily tech analysis by Anish Prashun, a software engineer and engineering lead working on AI platforms, voice systems and privacy engineering. He publishes independent technical reports on AI agent reliability, security and privacy (each with a DOI, open code and a one-command reproduction) and daily, sourced analysis of the biggest stories in AI, fintech, security and developer tools.
 
@@ -184,6 +211,7 @@ ${posts
 
 export const llmsFullTxt = (posts: Post[]) =>
   [
+    hireMd(),
     aboutMd(),
     experienceMd(),
     projectsMd(),

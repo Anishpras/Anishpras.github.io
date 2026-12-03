@@ -56,6 +56,12 @@
       ]
     },
     {
+      "source": "/hire.md",
+      "headers": [
+        { "key": "Link", "value": "<https://www.anishprashun.me/hire>; rel=\"canonical\"" }
+      ]
+    },
+    {
       "source": "/research.md",
       "headers": [
         { "key": "Link", "value": "<https://www.anishprashun.me/research>; rel=\"canonical\"" }

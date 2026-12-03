@@ -6,13 +6,19 @@ export const SITE_INFO = {
   // Production sets APP_URL; the apex domain 308-redirects to www.
   url: process.env.APP_URL || "https://www.anishprashun.me",
   // ≤ 60 characters so it isn't truncated in search results.
-  defaultTitle: `${USER.displayName} – AI Engineer & Engineering Lead`,
+  defaultTitle: `${USER.displayName} – Freelance Full-Stack & AI Engineer`,
   ogImage: USER.ogImage,
   // Meta description (about 160 characters); USER.bio stays the on-page tagline.
   description:
-    "Anish Prashun, software engineer and engineering lead building AI platforms, voice AI and privacy-first systems. Portfolio, AI agent research and blog.",
+    "Anish Prashun, freelance full-stack and AI engineer with 7+ years' experience: AI voice agents, Next.js apps, MCP servers and AI security. Available to hire.",
   keywords: USER.keywords,
 };
+
+/** Google Analytics 4 measurement ID (G-XXXXXXX). Empty = GA4 not loaded. */
+export const GA4_MEASUREMENT_ID = "G-52687CKTFD";
+
+/** Google Search Console HTML-tag verification token. Empty = no meta tag. */
+export const GSC_VERIFICATION = "";
 
 export const META_THEME_COLORS = {
   light: "#ffffff",
@@ -31,6 +37,10 @@ export const MAIN_NAV: NavItem[] = [
   {
     title: "Blog",
     href: "/blog",
+  },
+  {
+    title: "Hire me",
+    href: "/hire",
   },
 ];
 

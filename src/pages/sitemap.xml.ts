@@ -22,6 +22,7 @@ export async function GET() {
       lastmod: latest([...postDates, ...researchDates]),
       image: "/anish-og-image.png",
     },
+    { path: "/hire", lastmod: "2026-12-04" },
     { path: "/research", lastmod: latest(researchDates) },
     { path: "/blog", lastmod: latest(postDates) },
     ...Array.from({ length: pageCount(posts.length) - 1 }, (_, i) => ({
